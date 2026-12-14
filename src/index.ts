@@ -1,9 +1,6 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import { CronJob } from 'cron';
 import { LAMPORTS_PER_SOL } from '@solana/web3.js';
-dotenv.config({
-  path: './.env',
-});
 
 import { user } from './models/user.model';
 import { cron } from './utils/token.monitor';
@@ -17,6 +14,22 @@ import { walletAction, onOffAction, snipeAmountAction, autoTradeAction, switchAc
 import { startCommand, helpCommand, setCommands, settingCommand, walletCommand } from './commands/commands';
 import { settingAction, closeAction, returnAction, aboutAction, importWalletAction, helpAction, generateWalletAction } from './actions/general.action';
 import { buyDefaultAction } from './actions/buy.action';
+
+const requiredEnvironment = [
+  ['BOT_TOKEN', process.env.BOT_TOKEN],
+  ['HTTP_URL', process.env.HTTP_URL],
+  ['WSS_URL', process.env.WSS_URL],
+] as const;
+
+const missingEnvironment = requiredEnvironment
+  .filter(([, value]) => !value || value.includes('YOUR_API_KEY'))
+  .map(([name]) => name);
+
+if (missingEnvironment.length > 0) {
+  console.error(`Missing required environment variables: ${missingEnvironment.join(', ')}`);
+  console.error('Add the values to .env, then run npm run dev.');
+  process.exit(1);
+}
 
 //-------------------------------------------------------------------------------------------------------------+
 //                                             Set the commands                                                |

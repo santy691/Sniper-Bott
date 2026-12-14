@@ -34,11 +34,11 @@ export interface UserType {
 }
 
 export const user: UserType = {
-  tgId: 7543270323,
-  username: 'Smart_Sol_Guru',
+  tgId: undefined,
+  username: '',
   wallet: {
-    publicKey: '5q1aRrMK71RmmFPPMwVaiwELnsfpM1Zf8utHZxgnpy93',
-    privateKey: process.env.PRIVATE_KEY,
+    publicKey: null,
+    privateKey: null,
     amount: 0,
   },
   snipeAmount: 1,
